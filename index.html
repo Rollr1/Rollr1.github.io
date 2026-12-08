@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noah Cartwright · Projects</title>
+<meta name="claude:search" content="A personal engineering portfolio for a computer engineering student, laid out like a lab notebook. Visitors scroll through build write-ups with photos and videos: a rotary inverted pendulum, a hopping quadcopter, an impact-sensing egg drop PCB, a line-following car and an autonomous cane toad trap. Paper-white page, black type, red accents, like a resume or personal site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+<div class="top">
+  <b>Noah Cartwright</b>
+  <nav>
+    <a href="#pendulum">Pendulum</a>
+    <a href="#hopper">Hopping drone</a>
+    <a href="#egg">Egg drop</a>
+    <a href="#car">306 car</a>
+    <a href="#toad">Toad trap</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<header class="intro">
+  <div>
+    <h1>Noah Cartwright</h1>
+    <p>I'm a Computer Engineering senior at NC State, starting a Master of Engineering Management next. Most of what I make has a motor, a sensor and a board I designed or wrote firmware for. This page is a record of those builds, what worked and what didn't.</p>
+    <div class="contact">
+      <a href="resume.pdf">Resume</a>
+      <a href="https://github.com/Rollr1">GitHub</a>
+      <a href="https://www.linkedin.com/in/noah-cwright">LinkedIn</a>
+      <span>nrcartwr@ncsu.edu</span>
+    </div>
+  </div>
+  <img src="img/headshot.jpg" alt="Noah Cartwright">
+</header>
+
+<section class="proj" id="pendulum">
+  <aside class="side"><dl>
+    <div><dt>When</dt><dd>Fall 2026, personal build</dd></div>
+    <div><dt>Hardware</dt><dd>Teensy 4.0, 2804 gimbal motor, SimpleFOC Mini, AS5600 and AS5047P encoders</dd></div>
+    <div><dt>Software</dt><dd>C++, SimpleFOC, LQR</dd></div>
+    <div><dt>CAD</dt><dd>Onshape, printed in PLA</dd></div>
+  </dl></aside>
+  <div>
+    <h2>Rotary inverted pendulum</h2>
+    <p>A motor spins an arm, and a rod hangs off the end of that arm on a free bearing. The motor swings the rod up from hanging, catches it at the top and keeps it balanced. Upright, this rod falls over in about <span class="num">0.087 s</span> if nothing corrects it, so the loop runs at <span class="num">1 kHz</span>. My longest balance so far is <span class="num">55 s</span>, and the whole thing cost around <span class="num">$110</span>.</p>
+    <ul>
+      <li>I designed the arm, pivot and mounts in Onshape and printed them. The rod pivots on two 608 bearings pressed into the print.</li>
+      <li>The motor runs field-oriented control on the Teensy. One encoder reads the arm over I2C and a 14-bit encoder reads the rod over SPI.</li>
+      <li>Balance uses LQR gains from the linearized model. Swing-up pumps energy in and hands over to the balance controller near vertical.</li>
+      <li>The hardest bug: I had estimated the rod's inertia by hand and was off by about 4×, so swing-up quit early every time. Timing the free swing gave the real value. A second fix was letting the controller slowly learn where true upright is, which took holds from about a second to much longer.</li>
+    </ul>
+    <div class="shots wide">
+      <img src="img/furuta-1.jpg" alt="Pendulum build with labeled parts">
+      <img src="img/furuta-2.jpg" alt="Pendulum from the side">
+    </div>
+    <div class="videos">
+      <figure><video controls preload="none" playsinline poster="videos/furuta-run.jpg" src="videos/furuta-run.mp4"></video><figcaption>Full run</figcaption></figure>
+      <figure><video controls preload="none" playsinline poster="videos/furuta-balance.jpg" src="videos/furuta-balance.mp4"></video><figcaption>Bench test</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="hopper">
+  <aside class="side"><dl>
+    <div><dt>When</dt><dd>Fall 2026, research with Prof. Chen</dd></div>
+    <div><dt>Platform</dt><dd>Happymodel Mobula8, STM32F405, Betaflight</dd></div>
+    <div><dt>Tools</dt><dd>MATLAB, Onshape, 3D printing</dd></div>
+  </dl></aside>
+  <div>
+    <h2>Hopping quadcopter <small>in progress</small></h2>
+    <p>A small drone with a spring leg so it can hop as well as fly, following Bai et al. (2024). I compared six brushless micro drones on price, thrust margin, how open the flight controller is and how well it's documented. The Mobula8 won: its F405 board has room for custom firmware, a current sensor, blackbox logging and motor RPM feedback, and the full kit stays near the $200 budget.</p>
+    <ul>
+      <li>Wrote up the platform comparison and parts list, including a radio with a physical kill switch for autonomous tests.</li>
+      <li>Working through the hopper dynamics in MATLAB, stance phase and flight phase.</li>
+      <li>Designed and printed the v5 hook-band leg: upper frame, rod foot and hook cap.</li>
+      <li>Next up is thrust testing, then hopping in place.</li>
+    </ul>
+    <p class="later">Photos and video will go here as the build comes together.</p>
+  </div>
+</section>
+
+<section class="proj" id="egg">
+  <aside class="side"><dl>
+    <div><dt>When</dt><dd>Spring 2026</dd></div>
+    <div><dt>Hardware</dt><dd>nRF52840, IMU, custom PCB from JLCPCB</dd></div>
+    <div><dt>Tools</dt><dd>KiCad, SolidWorks</dd></div>
+  </dl></aside>
+  <div>
+    <h2>Impact-sensing egg drop</h2>
+    <p>For an egg drop I built the egg too. It's a custom egg-shaped PCB with an nRF52840 and an IMU that logs the impact, inside a printed shell I modeled in SolidWorks. The shell survived repeated drops from four stories onto concrete.</p>
+    <ul>
+      <li>Two board revisions in KiCad. The second went to JLCPCB for fab and assembly.</li>
+      <li>The I2C bus died on the first build. I swapped parts one at a time until it came down to a bad pin on the microcontroller.</li>
+    </ul>
+    <div class="shots">
+      <img src="img/egg-2.jpg" alt="Egg PCB, front">
+      <img src="img/egg-1.jpg" alt="Egg PCB, back with IMU">
+      <img src="img/egg-3.jpg" alt="Assembled board">
+      <img src="img/egg-6.jpg" alt="Board in the printed shell">
+      <img src="img/egg-4.jpg" alt="Board and shell halves">
+      <img src="img/egg-5.jpg" alt="Board in the open shell">
+    </div>
+    <div class="videos">
+      <figure><video controls preload="none" playsinline poster="videos/egg-open.jpg" src="videos/egg-open.mp4"></video><figcaption>Board in the shell</figcaption></figure>
+      <figure><video controls preload="none" playsinline poster="videos/egg-closed.jpg" src="videos/egg-closed.mp4"></video><figcaption>Closed up</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="car">
+  <aside class="side"><dl>
+    <div><dt>When</dt><dd>Spring 2026, ECE 306</dd></div>
+    <div><dt>Hardware</dt><dd>TI MSP430FR2355, IR emitter and detectors, LCD</dd></div>
+    <div><dt>Software</dt><dd>Bare-metal C, Code Composer Studio</dd></div>
+  </dl></aside>
+  <div>
+    <h2>Line-following car</h2>
+    <p>The ECE 306 car, built up one project at a time over the semester. By the end it found a black line on its own, followed it and drove a circle.</p>
+    <ul>
+      <li>Timer interrupts handle scheduling, the LCD backlight and switch debounce.</li>
+      <li>Motors run on PWM. The IR detectors are read through the ADC.</li>
+      <li>Line following is a bang-bang state machine.</li>
+      <li>Later projects added UART serial and a menu on the car's LCD.</li>
+    </ul>
+    <div class="shots wide">
+      <img src="img/car-1.jpg" alt="Car from above">
+      <img src="img/car-2.jpg" alt="Battery pack and IR sensor">
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="toad">
+  <aside class="side"><dl>
+    <div><dt>When</dt><dd>High school senior science fair</dd></div>
+    <div><dt>Hardware</dt><dd>VEX V5 brain, motors and vision sensor</dd></div>
+    <div><dt>Tools</dt><dd>Python, Fusion 360</dd></div>
+    <div><dt>Code</dt><dd><a href="https://github.com/Rollr1/Autonomous-Cane-Toad-Trap">GitHub</a></dd></div>
+  </dl></aside>
+  <div>
+    <h2>Autonomous cane toad trap</h2>
+    <p>Cane toads are all over Southwest Florida, and their poison can kill a pet in as little as 15 minutes. My trap lures one in, checks with a vision sensor that it's actually a cane toad, pushes it into a removable bin and resets itself.</p>
+    <ul>
+      <li>Designed on paper, then in Fusion 360, then built from VEX parts.</li>
+      <li>Python on the V5 brain watches for the toad's color signature and runs the capture sequence.</li>
+      <li>I wasn't allowed to test on live toads, so I used a replica. It worked <span class="num">20 out of 20</span> times, 10 in daylight and 10 in the dark with a worklight.</li>
+    </ul>
+    <div class="shots">
+      <img src="img/toad-2993.jpg" alt="Trap overview">
+      <img src="img/toad-2997.jpg" alt="V5 brain on the trap">
+      <img src="img/toad-2996.jpg" alt="Inside the trap">
+      <img src="img/toad-2998.jpg" alt="Removable door">
+      <img src="img/toad-photos-1.jpg" alt="CAD and annotated photos">
+      <img src="img/toad-poster-1.jpg" alt="Science fair poster">
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="contact">
+  <aside class="side"><dl><div><dt>Contact</dt></div></dl></aside>
+  <div>
+    <h2>Get in touch</h2>
+    <p>I'm looking for a summer 2027 internship in controls or mechatronics. Email me at <a href="mailto:nrcartwr@ncsu.edu">nrcartwr@ncsu.edu</a> or find me on <a href="https://www.linkedin.com/in/noah-cwright">LinkedIn</a>.</p>
+  </div>
+</section>
+
+<footer>© 2026 Noah Cartwright</footer>
+</div>
+
+<div id="lb"><img alt=""></div>
+<script>
+{const lb=document.getElementById('lb'),im=lb.querySelector('img');
+document.querySelectorAll('.shots img').forEach(i=>i.addEventListener('click',()=>{im.src=i.src;lb.style.display='flex'}));
+lb.addEventListener('click',()=>{lb.style.display='none'});}
+</script>
+</body>
+</html>

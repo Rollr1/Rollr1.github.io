@@ -1,0 +1,59 @@
+/*
+VOICE   plain, first person, like an engineer's own notes page
+IDEA    a bound lab notebook: ruled margin, handwritten-style red markup
+PICTURE the build photos themselves, big and uncropped where possible
+COLOUR  paper white, ink near-black, NC State red for marks and links
+TYPE    Archivo for headings, Source Serif 4 for reading
+LAYOUT  left margin column for facts, wide right column for the story
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf7,#141414);--ink:light-dark(#1b1b1b,#ecebe7);
+  --muted:light-dark(#5f5d58,#a3a19b);--rule:light-dark(#dedad2,#2e2d2b);--red:light-dark(#cc0000,#ff5a4f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+a{color:var(--red);text-underline-offset:3px}
+h1,h2,h3,.side,.top,figcaption{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.page{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+
+.top{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.top b{font-weight:700;font-size:15px}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.top nav a{color:var(--muted);text-decoration:none}.top nav a:hover{color:var(--red)}
+
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;align-items:end;padding:64px 0 48px;border-bottom:2px solid var(--ink)}
+.intro h1{font-size:clamp(40px,6vw,64px);line-height:1;margin:0 0 20px;font-weight:800;letter-spacing:-.02em}
+.intro p{margin:0 0 14px;max-width:60ch}
+.intro img{width:240px;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.15)}
+.contact{font-family:Archivo,Arial,sans-serif;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px}
+
+.proj{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;padding:56px 0;border-bottom:1px solid var(--rule)}
+.side{font-size:14px;color:var(--muted);line-height:1.5}
+.side dt{color:var(--ink);font-weight:600;margin-top:14px}.side dt:first-child{margin-top:0}
+.side dd{margin:0}
+.proj h2{font-size:32px;line-height:1.1;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+.proj h2 small{font-size:14px;font-weight:600;color:var(--red);margin-left:10px;letter-spacing:0;vertical-align:middle}
+.proj p{max-width:66ch;margin:0 0 14px}
+.proj ul{max-width:66ch;padding-left:1.1em;margin:0 0 14px}.proj li{margin:6px 0}
+.num{font-family:Archivo,Arial,sans-serif;font-weight:700;color:var(--red)}
+
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:22px}
+.shots img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:zoom-in}
+.shots.wide{grid-template-columns:repeat(2,minmax(0,1fr))}.shots.wide img{aspect-ratio:4/3}
+.videos{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.videos figure{margin:0;width:min(260px,100%)}
+.videos video{width:100%;aspect-ratio:9/16;background:#000;display:block;object-fit:contain}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.later{font-size:15px;color:var(--muted)}
+
+footer{padding:40px 0 56px;font:14px Archivo,Arial,sans-serif;color:var(--muted)}
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9;align-items:center;justify-content:center;cursor:zoom-out}
+#lb img{max-width:94vw;max-height:94vh}
+
+@media(max-width:760px){
+  .intro{grid-template-columns:1fr;gap:24px;padding-top:40px}.intro img{width:160px;order:-1}
+  .proj{grid-template-columns:1fr;gap:16px;padding:40px 0}
+  .side dl{display:flex;flex-wrap:wrap;gap:4px 18px}.side dt{margin-top:0}
+  .shots.wide{grid-template-columns:1fr}
+}
