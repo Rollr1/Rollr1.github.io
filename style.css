@@ -49,6 +49,9 @@ h1,h2,h3,.side,.top,figcaption{font-family:Archivo,"Helvetica Neue",Arial,sans-s
 .proj h3{font-size:20px;line-height:1.2;margin:32px 0 4px;font-weight:700}
 .videos video{width:100%;aspect-ratio:9/16;background:#000;display:block;object-fit:contain}
 figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.hop-media{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;margin-top:22px}
+.hop-media>img{width:min(347px,100%);aspect-ratio:3/4;object-fit:cover;display:block}
+.hop-media .videos{margin-top:0}
 .later{font-size:15px;color:var(--muted)}
 
 footer{padding:40px 0 56px;font:14px Archivo,Arial,sans-serif;color:var(--muted)}
