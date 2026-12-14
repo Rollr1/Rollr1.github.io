@@ -27,7 +27,7 @@
 <header class="intro">
   <div>
     <h1>Noah Cartwright</h1>
-    <p>I'm a Computer Engineering senior at NC State, starting a Master of Engineering Management next. Most of what I make has a motor, a sensor and a board I designed or wrote firmware for. This page is a record of those builds, what worked and what didn't.</p>
+    <p>I'm a Computer Engineering senior at NC State, starting a Master of Engineering Management next. Most of what I make has a motor, a sensor and a board I designed or wrote firmware for. Below are those builds, including the parts that didn't work the first time.</p>
     <div class="contact">
       <a href="resume.pdf">Resume</a>
       <a href="https://github.com/Rollr1">GitHub</a>
@@ -57,7 +57,7 @@
     <p>I was looking for a project and saw someone online who had built one of these. It looked cool, so I started reading about it. I used Claude for the early research, and it turned out the parts would only be about $100. A few more videos convinced me there weren't many moving parts, so I ordered everything and figured I'd work it out as I went.</p>
 
     <h3>How it was built</h3>
-    <p>I wanted the mechanical side done fast so I could start testing. I already had some 608 bearings, so I bought a steel rod to fit them. Then I decided I couldn't cut the rod and used a hex screw as the shaft instead. A screw isn't made to spin, and the friction made it hard to get the pendulum to the same position twice. When I finally looked into cutting the rod, it was easy: a Dremel, some noise, done.</p>
+    <p>I wanted the mechanical side done fast so I could start testing. I already had some 608 bearings, so I bought a steel rod to fit them. Then I decided I couldn't cut the rod and used a hex screw as the shaft instead. A screw isn't made to spin, and the friction made it hard to get the pendulum to the same position twice. When I finally looked into cutting the rod, it turned out to be easy. A Dremel gets through it; it's just loud.</p>
     <p>The encoder reads a diametric magnet on the end of the shaft, so the magnet has to sit centered on the chip and about 1 to 2 mm away from it. I designed a custom cap for the hex screw, and when I switched to the steel rod I printed a second insert that fits inside the first. The magnet was already in the cap, so it dropped right in. I was pretty proud of that one. The bearings press-fit into the print.</p>
     <p>Wiring came next. Wires on a spinning arm tangle, so I first tried limiting the arm to about 270°. That doesn't work here: with the weight of the rod and bearings and an arm this short, swing-up needs more than half a turn. The motor has a hollow center, so I routed the wires through it, and after that the build was simple.</p>
     <p>Testing showed the swinging arm was too heavy. I'd been using hex nuts as weights and went from six down to four, then two. I had also only weighed the swinging arm and never the steel rod, which matters a lot for the force it takes to spin it. Once I counted the whole rig, it balanced for a couple of seconds at most.</p>
@@ -69,7 +69,7 @@
       <figure><video controls preload="none" playsinline poster="assets/IMG_0260-poster.jpg" src="assets/IMG_0260.mp4"></video><figcaption>During the build, clip two</figcaption></figure>
     </div>
 
-    <h3>The motor that was never going to work</h3>
+    <h3>A dead motor phase</h3>
     <p>I kept hitting the same failure almost every run. The code should have worked, but physically it didn't. I started checking the hardware: solder joints, connectors, and then the motor itself. Testing each of its three phase windings by hand showed one was open inside the motor, so it had only ever been running on two of its three phases. I couldn't get the motor apart with the tools I had, so I ordered a new one, which came with its own encoder, and rewired a few things.</p>
     <p>The rig was also tall and heavy enough that it rocked back and forth, and duct tape only goes so far. I extended the base so I could clamp it down in vises, which also meant I didn't have to hold it while testing. With the hardware solid, testing got much smoother.</p>
 
@@ -83,7 +83,7 @@
     <p>It sounds like a zipper because the motor is making constant tiny corrections, but it stays upright, and it even recovers when I poke it. Sometimes it spins a little too fast and still holds on. My best run is 55 seconds. I think it could go longer, but the motor was getting hot, and I didn't want to order another one.</p>
 
     <h3>What I took from it</h3>
-    <p>Before this, all of my controls work was theory from my control systems class. Calculating the LQR gains and then watching them on real hardware, changing values and seeing what happened, made that class make sense. AI was a big part of the project as a teacher and mentor. It helped me break the build into pieces, and it gave me the confidence to take on something that would have felt out of reach before. Seeing it finally balance after all that work was a great feeling.</p>
+    <p>Before this, all of my controls work was theory from my control systems class. Calculating the LQR gains and then watching them on real hardware, changing values and seeing what happened, made that class make sense. AI was a big part of the project as a teacher and mentor. It helped me break the build into pieces, and it gave me the confidence to take on something that would have felt out of reach before. And after all that work, seeing it finally balance was really cool.</p>
   </div>
 </section>
 
@@ -114,10 +114,10 @@
   </dl></aside>
   <div>
     <h2>Impact-sensing egg drop</h2>
-    <p>For an egg drop, we built the egg too. It's an egg-shaped PCB with an nRF52840 and an IMU that measures the impact, inside a 3D-printed shell. It survived a drop from four stories and still read the hit correctly.</p>
+    <p>For an egg drop, we built the egg too. It's an egg-shaped PCB with an nRF52840 and an IMU that measures the impact, inside a 3D-printed shell. It survived a drop from four stories, and the force sensing still worked.</p>
 
     <h3>Why an egg</h3>
-    <p>This was a team project with two other students in Open Project Space 2 (OPS 2) at NC State. OPS 2 is run by students: upper-level students teach a lesson each week and guide teams through a project of their own, from designing and ordering a PCB to writing the code for it. Other teams built things like receivers and a screen. We had a few ideas, but the egg won because it was unusual, and a lot of people in OPS wanted to see if it would work. That pushed us too.</p>
+    <p>This was a team project with two other students in Open Project Space 2 (OPS 2) at NC State. OPS 2 is run by students: upper-level students teach a lesson each week and guide teams through a project of their own, from designing and ordering a PCB to writing the code for it. Other teams built things like receivers and a screen. We had a few ideas, but the egg won because it was unusual, and a lot of people in OPS wanted to see if it would work, which motivated us too.</p>
 
     <h3>Fitting it in an egg</h3>
     <p>The hard part was that it had to sense force and also be the shape and size of an egg, and an egg isn't big. We knew from the start the shell would be 3D printed so it could take a hit. The PCB came first because it would take the longest to arrive.</p>
@@ -155,7 +155,7 @@
   </dl></aside>
   <div>
     <h2>Line-following car</h2>
-    <p>The ECE 306 car, built up one project at a time over the semester. By the end it found a black line on its own, followed it and drove a circle.</p>
+    <p>I built this car for ECE 306, adding to it one project at a time over the semester. By the end it could find a black line on its own, follow it and drive a circle.</p>
     <ul>
       <li>Timer interrupts handle scheduling, the LCD backlight and switch debounce.</li>
       <li>Motors run on PWM. The IR detectors are read through the ADC.</li>
