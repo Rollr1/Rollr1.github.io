@@ -43,6 +43,7 @@ h1,h2,h3,.side,.top,figcaption{font-family:Archivo,"Helvetica Neue",Arial,sans-s
 .shots.wide{grid-template-columns:repeat(2,minmax(0,1fr))}.shots.wide img{aspect-ratio:4/3}
 .videos{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 .videos figure{margin:0;width:min(260px,100%)}
+#pendulum .videos{margin-bottom:22px}
 #pendulum .videos figure{width:clamp(260px,40%,320px);max-width:100%}
 .cover{display:block;width:100%;max-height:70vh;object-fit:cover;margin:0 0 20px}
 .proj h3{font-size:20px;line-height:1.2;margin:32px 0 4px;font-weight:700}

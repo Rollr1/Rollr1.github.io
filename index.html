@@ -52,27 +52,40 @@
       <figure><video controls muted loop playsinline preload="metadata" poster="assets/IMG_0281-cover.jpg" src="assets/IMG_0281.mp4"></video><figcaption>Swing-up and balance</figcaption></figure>
       <figure><video controls muted loop playsinline preload="metadata" src="assets/IMG_0296.mp4"></video><figcaption>Second angle</figcaption></figure>
     </div>
-    <p>A motor spins an arm, and a rod hangs off the end of that arm on a free bearing. The motor swings the rod up from hanging, catches it at the top and keeps it balanced. Upright, this rod falls over in about <span class="num">0.087 s</span> if nothing corrects it, so the loop runs at <span class="num">1 kHz</span>. My longest balance so far is <span class="num">55 s</span>, and the whole thing cost around <span class="num">$110</span>.</p>
-    <ul>
-      <li>I designed the arm, pivot and mounts in Onshape and printed them. The rod pivots on two 608 bearings pressed into the print.</li>
-      <li>The motor runs field-oriented control on the Teensy. One encoder reads the arm over I2C and a 14-bit encoder reads the rod over SPI.</li>
-      <li>Balance uses LQR gains from the linearized model. Swing-up pumps energy in and hands over to the balance controller near vertical.</li>
-      <li>The first motor never ran smoothly. I tested it by hand, checking each of its three phase windings, and found one was open inside the motor, so it was only ever getting two of its three phases. A new motor fixed it.</li>
-      <li>The hardest software bug: I had estimated the rod's inertia by hand and was off by about 4×, so swing-up quit early every time. Timing the free swing gave the real value. A second fix was letting the controller slowly learn where true upright is, which took holds from about a second to much longer.</li>
-    </ul>
+    <p>A motor spins an arm, and a rod hangs off the end of that arm on a free bearing. The motor swings the rod up from hanging, catches it at the top and keeps it balanced. Upright, the rod falls over in about <span class="num">0.087 s</span> if nothing corrects it, so the control loop runs at <span class="num">1 kHz</span>. My longest balance so far is <span class="num">55 s</span>, and the whole thing cost around <span class="num">$110</span>.</p>
+
+    <h3>Why I built it</h3>
+    <p>I was looking for a project and saw someone online who had built one of these. It looked cool, so I started reading about it. I used Claude for the early research, and it turned out the parts would only be about $100. A few more videos convinced me there weren't many moving parts, so I ordered everything and figured I'd work it out as I went.</p>
+
+    <h3>How it was built</h3>
+    <p>I wanted the mechanical side done fast so I could start testing. I already had some 608 bearings, so I bought a steel rod to fit them. Then I decided I couldn't cut the rod and used a hex screw as the shaft instead. A screw isn't made to spin, and the friction made it hard to get the pendulum to the same position twice. When I finally looked into cutting the rod, it was easy: a Dremel, some noise, done.</p>
+    <p>The encoder reads a diametric magnet on the end of the shaft, so the magnet has to sit centered on the chip and about 1 to 2 mm away from it. I designed a custom cap for the hex screw, and when I switched to the steel rod I printed a second insert that fits inside the first. The magnet was already in the cap, so it dropped right in. I was pretty proud of that one. The bearings press-fit into the print.</p>
+    <p>Wiring came next. Wires on a spinning arm tangle, so I first tried limiting the arm to about 270°. That doesn't work here: with the weight of the rod and bearings and an arm this short, swing-up needs more than half a turn. The motor has a hollow center, so I routed the wires through it, and after that the build was simple.</p>
+    <p>Testing showed the swinging arm was too heavy. I'd been using hex nuts as weights and went from six down to four, then two. I had also only weighed the swinging arm and never the steel rod, which matters a lot for the force it takes to spin it. Once I counted the whole rig, it balanced for a couple of seconds at most.</p>
     <div class="shots wide">
       <img src="img/furuta-1.jpg" alt="Pendulum build with labeled parts">
       <img src="img/furuta-2.jpg" alt="Pendulum from the side">
     </div>
-    <h3>How it was built</h3>
     <div class="videos">
-      <figure><video controls muted loop playsinline preload="metadata" src="assets/IMG_0259.mp4"></video><figcaption>Build clip one</figcaption></figure>
-      <figure><video controls muted loop playsinline preload="metadata" src="assets/IMG_0260.mp4"></video><figcaption>Build clip two</figcaption></figure>
+      <figure><video controls muted loop playsinline preload="metadata" src="assets/IMG_0259.mp4"></video><figcaption>During the build, clip one</figcaption></figure>
+      <figure><video controls muted loop playsinline preload="metadata" src="assets/IMG_0260.mp4"></video><figcaption>During the build, clip two</figcaption></figure>
     </div>
+
+    <h3>The motor that was never going to work</h3>
+    <p>I kept hitting the same failure almost every run. The code should have worked, but physically it didn't. I started checking the hardware: solder joints, connectors, and then the motor itself. Testing each of its three phase windings by hand showed one was open inside the motor, so it had only ever been running on two of its three phases. I couldn't get the motor apart with the tools I had, so I ordered a new one, which came with its own encoder, and rewired a few things.</p>
+    <p>The rig was also tall and heavy enough that it rocked back and forth, and duct tape only goes so far. I extended the base so I could clamp it down in vises, which also meant I didn't have to hold it while testing. With the hardware solid, testing got much smoother.</p>
+
+    <h3>Getting it to balance</h3>
+    <p>The motor needed about 2 A, so I used two channels on the power supply to get there. Balance uses LQR gains from the linearized model, and swing-up pumps energy in and hands over to the balance controller near vertical. The software was mostly set up already. Some of my earlier changes had been made while the dead phase was hiding the real problem, so I undid a few and adjusted the code, and then it worked almost right away. One fix that helped was letting the controller slowly learn where true upright is, which took holds from about a second to much longer.</p>
+
     <h3>The moment it worked</h3>
     <div class="videos">
-      <figure><video controls muted loop playsinline preload="metadata" src="assets/vidss.mp4"></video><figcaption>First successful balance</figcaption></figure>
+      <figure><video controls muted loop playsinline preload="metadata" src="assets/vidss.mp4"></video><figcaption>Swinging up and holding</figcaption></figure>
     </div>
+    <p>It sounds like a zipper because the motor is making constant tiny corrections, but it stays upright, and it even recovers when I poke it. Sometimes it spins a little too fast and still holds on. My best run is 55 seconds. I think it could go longer, but the motor was getting hot, and I didn't want to order another one.</p>
+
+    <h3>What I took from it</h3>
+    <p>Before this, all of my controls work was theory from my control systems class. Calculating the LQR gains and then watching them on real hardware, changing values and seeing what happened, made that class make sense. AI was a big part of the project as a teacher and mentor. It helped me break the build into pieces, and it gave me the confidence to take on something that would have felt out of reach before. Seeing it finally balance after all that work was a great feeling.</p>
   </div>
 </section>
 
