@@ -114,11 +114,21 @@
   </dl></aside>
   <div>
     <h2>Impact-sensing egg drop</h2>
-    <p>For an egg drop I built the egg too. It's a custom egg-shaped PCB with an nRF52840 and an IMU that logs the impact, inside a printed shell I modeled in SolidWorks. The shell survived repeated drops from four stories onto concrete.</p>
-    <ul>
-      <li>Two board revisions in KiCad. The second went to JLCPCB for fab and assembly.</li>
-      <li>The I2C bus died on the first build. I swapped parts one at a time until it came down to a bad pin on the microcontroller.</li>
-    </ul>
+    <p>For an egg drop, we built the egg too. It's an egg-shaped PCB with an nRF52840 and an IMU that measures the impact, inside a 3D-printed shell. It survived a drop from four stories and still read the hit correctly.</p>
+
+    <h3>Why an egg</h3>
+    <p>This was a team project with two other students in Open Project Space 2 (OPS 2) at NC State. OPS 2 is run by students: upper-level students teach a lesson each week and guide teams through a project of their own, from designing and ordering a PCB to writing the code for it. Other teams built things like receivers and a screen. We had a few ideas, but the egg won because it was unusual, and a lot of people in OPS wanted to see if it would work. That pushed us too.</p>
+
+    <h3>Fitting it in an egg</h3>
+    <p>The hard part was that it had to sense force and also be the shape and size of an egg, and an egg isn't big. We knew from the start the shell would be 3D printed so it could take a hit. The PCB came first because it would take the longest to arrive.</p>
+    <p>After talking with the OPS leads, we made the board itself egg-shaped so it works like a spine down the middle of the shell. There wasn't room on one side, so parts go on both, which made the routing interesting since one side is roughly a mirror of the other. The middle of the egg has more room than the ends, so the tallest parts sit in the center. The parts are small: the IMU, the microcontroller, an LED, and a long button you can press from outside the shell to start sensing. The LED shows whether a real egg would have broken.</p>
+
+    <h3>The IMU that wouldn't read</h3>
+    <p>We ordered five boards and soldered everything on. In the first tests the LEDs worked, but the IMU returned one constant value no matter what we did. We checked the code against the datasheet and it looked right. Next were the solder joints: a few looked iffy, so we touched them up, and nothing changed. The pull-up resistors were already there. That left either the IMU or the microcontroller.</p>
+    <p>We replaced the IMU and still got a constant value, just a different one. So the IMU was answering, and the problem was on the microcontroller side. While debugging, we accidentally bridged a few pins and the behavior changed, but we couldn't tell which pin mattered. The OPS leads helped us narrow it down to a faulty pin on the microcontroller. We moved to a different pin and the IMU worked.</p>
+
+    <h3>The shell</h3>
+    <p>The enclosure is two prints: a mount that holds the PCB and the egg shell around it. The board outline in our file didn't match the size of the real board, which still doesn't make sense to me, so we printed and test-fit the mount until it was right, then did the same with the shell. We were short on time before demo day, so we screwed the two together. With more time I'd try a press fit or a printed locking mechanism.</p>
     <div class="shots">
       <img src="img/egg-2.jpg" alt="Egg PCB, front">
       <img src="img/egg-1.jpg" alt="Egg PCB, back with IMU">
@@ -131,6 +141,9 @@
       <figure><video controls preload="none" playsinline poster="videos/egg-open.jpg" src="videos/egg-open.mp4"></video><figcaption>Board in the shell</figcaption></figure>
       <figure><video controls preload="none" playsinline poster="videos/egg-closed.jpg" src="videos/egg-closed.mp4"></video><figcaption>Closed up</figcaption></figure>
     </div>
+
+    <h3>How it did, and what's next</h3>
+    <p>We dropped it from four stories and it survived, and the force sensing worked. One thing we wanted to add but didn't have time for: an egg breaks at a different force on its side than on its ends, so the next version would use the IMU's orientation at impact to set the break threshold.</p>
   </div>
 </section>
 
